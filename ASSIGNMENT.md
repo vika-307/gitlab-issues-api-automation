@@ -22,7 +22,6 @@ Develop automated tests that cover the following areas:
 
 - CRUD operations
 - Edge cases based on the GitLab Issues API
-- Login functionality
 
 
 Use the [GitLab Issues API documentation](https://docs.gitlab.com/ee/api/issues.html)
