@@ -169,9 +169,9 @@ jobs:
             if (error && error !== '' && error !== 'null') {
               message = `❌ Error: ${error}`;
             } else if (wasInvited === 'true') {
-              message = `✅ **Approved!** @${username} has been added as a collaborator!\n\n📝 You can now access the template and generate your own repository:\n\n🔗 **[Use this template →](https://github.com/new?template_name=qa-web-assignment&template_owner=sangeetha-rageswaran)**\n\nClick the link above to create your own repo from this template.`;
+              message = `✅ **Approved!** @${username} has been added as a collaborator!\n\n📝 You can now access the template and generate your own repository:\n\n🔗 **[Use this template →](https://github.com/new?template=sangeetha-rageswaran%2Fqa_backend_assignment_template)**\n\nClick the link above to create your own repo from this template.`;
             } else {
-              message = `✅ **Already a collaborator!** @${username} already has access.\n\n📝 You can now access the template and generate your own repository:\n\n🔗 **[Use this template →](https://github.com/new?template_name=qa-web-assignment&template_owner=sangeetha-rageswaran)**\n\nClick the link above to create your own repo from this template.`;
+              message = `✅ **Already a collaborator!** @${username} already has access.\n\n📝 You can now access the template and generate your own repository:\n\n🔗 **[Use this template →](https://github.com/new?template=sangeetha-rageswaran%2Fqa_backend_assignment_template)**\n\nClick the link above to create your own repo from this template.`;
             }
             
             await github.rest.issues.createComment({
