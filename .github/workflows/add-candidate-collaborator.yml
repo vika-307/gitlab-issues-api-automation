@@ -189,6 +189,9 @@ jobs:
         with:
           github-token: ${{ secrets.WORKFLOW_TOKEN_BE }}
           script: |
+            // Delay to allow any concurrent operations to finish
+            await new Promise(resolve => setTimeout(resolve, 2000));
+      
             await github.rest.issues.addLabels({
               owner: context.repo.owner,
               repo: context.repo.repo,
