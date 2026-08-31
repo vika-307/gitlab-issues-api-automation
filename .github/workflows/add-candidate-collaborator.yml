@@ -16,7 +16,7 @@ jobs:
         id: check-approved
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_COLLAB }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const labels = context.payload.issue.labels || [];
             const isApproved = labels.some(label => label.name === 'approved');
@@ -33,7 +33,7 @@ jobs:
         if: steps.check-approved.outputs.should-continue == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_COLLAB }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const comment = context.payload.comment.body;
             const user = context.payload.comment.user.login;
@@ -70,7 +70,7 @@ jobs:
         if: steps.check-approval.outputs.is-approved == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_COLLAB }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const issue = context.payload.issue.body || '';
             console.log(`Issue body: ${issue}`);
@@ -99,7 +99,7 @@ jobs:
         if: steps.extract.outputs.username
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_COLLAB }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const username = '${{ steps.extract.outputs.username }}';
             
@@ -147,7 +147,7 @@ jobs:
         if: steps.extract.outputs.username && steps.add-step.outputs.added == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_COLLAB }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const username = '${{ steps.extract.outputs.username }}';
             const wasInvited = '${{ steps.add-step.outputs.was-invited }}';
@@ -176,7 +176,7 @@ jobs:
         if: steps.extract.outputs.username && steps.add-step.outputs.added == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_COLLAB }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             await github.rest.issues.addLabels({
               owner: context.repo.owner,
@@ -191,7 +191,7 @@ jobs:
         if: steps.extract.outputs.username && steps.add-step.outputs.added == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_COLLAB }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             await github.rest.issues.update({
               owner: context.repo.owner,
