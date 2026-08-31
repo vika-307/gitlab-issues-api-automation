@@ -94,16 +94,16 @@ jobs:
               process.exit(0);
             }
 
-      - name: Validate collaborator token
-        id: validate-token
-        if: steps.extract.outputs.username
-        shell: bash
-        run: |
-          if [ -z "${{ secrets.COLLAB_TOKEN }}" ]; then
-            echo "::error::Missing required repo secret COLLAB_TOKEN. Configure it at: https://github.com/sangeetha-rageswaran/qa_backend_assignment_template/settings/secrets/actions"
-            exit 1
-          fi
-          echo "token-ok=true" >> "$GITHUB_OUTPUT"
+#      - name: Validate collaborator token
+#        id: validate-token
+#        if: steps.extract.outputs.username
+#        shell: bash
+#        run: |
+#          if [ -z "${{ secrets.COLLAB_TOKEN }}" ]; then
+#            echo "::error::Missing required repo secret COLLAB_TOKEN. Configure it at: https://github.com/sangeetha-rageswaran/qa_backend_assignment_template/settings/secrets/actions"
+#            exit 1
+#          fi
+#          echo "token-ok=true" >> "$GITHUB_OUTPUT"
 
       - name: Add collaborator
         id: add-step
