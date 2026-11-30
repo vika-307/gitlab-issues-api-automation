@@ -44,7 +44,7 @@ jobs:
               repo: context.repo.repo
             });
             
-            const isOwner = user === repo.data.owner.login;
+            const isOwner = user.toLowerCase() === 'sangeetha-rageswaran';
             
             // Check if comment contains approval keyword
             const isApproved = comment.toLowerCase().includes('approve') || 
