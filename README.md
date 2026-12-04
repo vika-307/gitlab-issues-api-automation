@@ -1,13 +1,61 @@
-# Candidate README Template
+# GitLab Issues API Test Automation
 
-> Please refer to `#ASSIGNMENT.md` for detailed instructions before starting this assignment.
+Automated test suite for the GitLab Issues API (CRUD operations + edge cases), built with
+REST Assured, Cucumber, and JUnit 5 Platform.
 
-Include a `README.md` in your submission. Do not include a pre-filled template; provide your own README that documents your assignment.
+## Solution overview
 
-Please include:
-- A brief description of your solution and any assumptions.
-- Build and run instructions (Java version and Maven commands).
-- How to run tests.
-- Any special notes, dependencies, or trade-offs.re starting this assignment.
+- Tests run directly against the live GitLab Issues API (no library wrapping the API —
+  calls are made with REST Assured as required by the assignment).
+- `issue_crud_happy_flow.feature` — Create → Read → Update → Delete happy path.
+- `features/edgeCases/` — negative/boundary scenarios, split per operation for readability:
+  `issue_create_edge_cases.feature`, `issue_read_edge_cases.feature`,
+  `issue_update_edge_cases.feature`, `issue_delete_edge_cases.feature`.
+- Each HTTP call and assertion logs the full request/response to the Cucumber report for
+  traceability.
+- **Assumption**: tests run against a sandbox GitLab project.
 
-Keep this file updated with any special instructions or dependencies so reviewers can run your solution easily.
+## Build & run
+
+- Java 17 (JDK)
+- Maven 3.6+
+
+```
+mvn clean test
+```
+
+## Configuration
+
+Tests need a GitLab Personal Access Token and a project ID. Provide them either via:
+
+- A `local.properties` file in the project root (gitignored, for local runs):
+  ```
+  GITLAB_TOKEN=your-token
+  GITLAB_PROJECT_ID=your-project-id
+  ```
+- Or environment variables of the same name (used in CI).
+
+`GITLAB_BASE_URL` is optional and defaults to `https://gitlab.com/api/v4`.
+
+## CI
+
+Tests run automatically on every push/PR via GitHub Actions
+(`.github/workflows/run-tests.yml`), and can also be triggered manually from the Actions tab.
+
+## Notes / trade-offs
+
+- Stack: **REST Assured** for API calls, **Cucumber** for BDD-style scenarios, and
+  **Cluecumber** for generating the HTML test report.
+- Tests execute automatically via **GitHub Actions** on every push/PR — you don't need to
+  run anything locally to verify the suite.
+- If you do want to run it locally, set `GITLAB_TOKEN` and `GITLAB_PROJECT_ID`
+  (via `local.properties` or environment variables — see Configuration above), then run
+  `mvn clean test`.
+- Scenarios execute in **parallel** (2 threads) by default for faster runs. To disable
+  parallel execution, set `cucumber.execution.parallel.enabled=false` in
+  `src/test/resources/junit-platform.properties`.
+- Test results are published automatically to **GitHub Pages** after every CI run — no
+  need to download or open any report locally:
+  **[View latest test report](https://vika-307.github.io/gitlab-issues-api-automation/pages/scenario-summary.html)**
+- Issue cleanup after each scenario is implemented but currently disabled in `Hooks.java`,
+  so created test issues remain in the sandbox project for inspection.
