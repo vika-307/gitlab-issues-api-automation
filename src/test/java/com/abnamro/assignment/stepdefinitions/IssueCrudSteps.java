@@ -21,22 +21,6 @@ public class IssueCrudSteps {
         this.scenarioContext = scenarioContext;
     }
 
-    @When("I list issues for the project")
-    public void iListIssuesForTheProject() {
-        Response response = given()
-                .spec(ApiSpec.build(config))
-                .when()
-                .get("/projects/" + config.projectId() + "/issues");
-
-        scenarioContext.setLastResponse(response);
-
-        scenarioContext.getScenario().log(
-                "GET /projects/" + config.projectId() + "/issues\n"
-                        + "Status: " + response.statusCode() + "\n"
-                        + "Response body:\n" + response.getBody().asPrettyString()
-        );
-    }
-
     @Given("I create an issue with title {string} and description {string}")
     public void iCreateAnIssueWithTitleAndDescription(String title, String description) {
         Map<String, String> body = new HashMap<>();
