@@ -1,7 +1,14 @@
 # GitLab Issues API Test Automation
 
-Automated test suite for the GitLab Issues API (CRUD operations + edge cases), built with
-REST Assured, Cucumber, and JUnit 5 Platform.
+Automated test suite for the GitLab Issues API, covering CRUD operations and edge cases.
+
+- **REST Assured** — makes the HTTP calls to the API
+- **Cucumber** — defines scenarios in Gherkin (BDD style)
+- **JUnit 5 Platform** — runs the suite
+- **Cluecumber** — renders results as a clean, browsable HTML report
+- **GitHub Actions** — runs the suite automatically on every push/PR, or can be triggered manually
+- **GitHub Pages** — publishes the HTML report to a public link after each run, so there's no need to download it
+- **GitHub Secrets** — `GITLAB_TOKEN` and `GITLAB_PROJECT_ID` are stored as repository secrets, so CI runs without exposing either value
 
 ## Solution overview
 
@@ -23,6 +30,9 @@ REST Assured, Cucumber, and JUnit 5 Platform.
 ```
 mvn clean test
 ```
+
+When run locally, the Cluecumber HTML report is generated at:
+`target/cluecumber-report/index.html`
 
 ## Configuration
 
