@@ -31,6 +31,9 @@ public class Hooks {
     @After
     public void cleanupCreatedIssues() {
         for (Integer issueIid : scenarioContext.getCreatedIssueIids()) {
+            // Intentionally disabled: keeps created issues visible in GitLab for manual review.
+            // Uncomment to auto-delete every issue created during the scenario.
+
 //            given()
 //                    .spec(ApiSpec.build(config))
 //                    .when()
