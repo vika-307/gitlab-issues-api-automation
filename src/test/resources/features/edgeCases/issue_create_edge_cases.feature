@@ -1,7 +1,4 @@
-Feature: Issue CRUD edge cases
-  As a user of the GitLab Issues API
-  I want invalid or unusual requests to be rejected correctly
-  So that the API behaves predictably outside the happy path
+Feature: Issue create edge cases
 
   @EdgeCase @Create
   Scenario Outline: Attempt to create an issue with invalid title
