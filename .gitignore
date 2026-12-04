@@ -25,5 +25,9 @@ hs_err_pid*
 #Adds
 .vscode
 .idea
+.claude/
 target
 *.iml
+
+# property file
+local.properties
